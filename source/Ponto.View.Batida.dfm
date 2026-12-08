@@ -27,8 +27,6 @@ object FViewBatida: TFViewBatida
     ParentBackground = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 485
-    ExplicitHeight = 140
     object Label1: TLabel
       Left = 8
       Top = 8
@@ -58,8 +56,6 @@ object FViewBatida: TFViewBatida
       Font.Style = []
       ParentFont = False
       TabOrder = 3
-      ExplicitTop = 58
-      ExplicitWidth = 485
     end
     object pnlBotoes: TPanel
       Left = 0
@@ -71,8 +67,6 @@ object FViewBatida: TFViewBatida
       Caption = 'pnlBotoes'
       ShowCaption = False
       TabOrder = 4
-      ExplicitTop = 99
-      ExplicitWidth = 485
       object btnRegistrar: TSpeedButton
         Left = 0
         Top = 0

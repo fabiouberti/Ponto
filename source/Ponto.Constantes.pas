@@ -15,7 +15,7 @@ const
     '    p.Nome as projeto, ' +
     '    e.NomeCompleto as empresa ' +
     'from ' +
-    '    batida b ' +
+    '    batidas b ' +
     '    left join usuario u on u.id = b.id_usuario ' +
     '    left join projeto p on p.id = b.id_projeto ' +
     '    left join empresa e on e.id = b.id_cliente ' +

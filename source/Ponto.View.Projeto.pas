@@ -33,7 +33,7 @@ procedure TFViewProjeto.FormCreate(Sender: TObject);
 begin
   inherited;
   var lSQL := 'SELECT ID || '' - '' || NOME as EMPRESA from EMPRESA order by NOME ASC';
-  DAO.PreencherLista(cboEmpresa.Items, lSQL);
+//  DAO.PreencherLista(cboEmpresa.Items, lSQL);
 end;
 
 function TFViewProjeto.GetCaption: string;
@@ -47,7 +47,7 @@ begin
   var lMsg := string.Empty;
   var lIDEmpresa := Trim(Copy(cboEmpresa.Text, 1, Pos(' - ', cboEmpresa.Text)));
   var lSQL := 'INSERT INTO PROJETO (NOME, ID_EMPRESA) VALUES (' + QuotedStr(edtNome.Text) + ', ' + lIDEmpresa + ');';
-  DAO.ExecutarComandosSQL(lSQL, lMsg);
+//  DAO.ExecutarComandosSQL(lSQL, lMsg);
   if not lMsg.IsEmpty then
   begin
     ShowMessage(lMsg);

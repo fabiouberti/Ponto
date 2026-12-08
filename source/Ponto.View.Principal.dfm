@@ -31,7 +31,6 @@ object FPrincipal: TFPrincipal
     ParentBackground = False
     ParentFont = False
     TabOrder = 0
-    ExplicitWidth = 880
     object pnDadosSessao: TPanel
       Left = 699
       Top = 0
@@ -50,7 +49,6 @@ object FPrincipal: TFPrincipal
       ParentFont = False
       ShowCaption = False
       TabOrder = 0
-      ExplicitLeft = 695
       object lblSessaoUsuario: TLabel
         Left = 0
         Top = 40
@@ -82,16 +80,50 @@ object FPrincipal: TFPrincipal
     ParentFont = False
     ShowCaption = False
     TabOrder = 1
-    ExplicitHeight = 412
     object btnBatatida: TSpeedButton
       Left = 0
-      Top = 0
+      Top = 99
       Width = 145
       Height = 33
       Align = alTop
       Caption = 'Registrar Ponto'
       Flat = True
       OnClick = btnBatatidaClick
+      ExplicitTop = 0
+    end
+    object BtnCadEmpresa: TSpeedButton
+      Left = 0
+      Top = 0
+      Width = 145
+      Height = 33
+      Align = alTop
+      Caption = 'Cadastrar Empresa'
+      Flat = True
+      OnClick = BtnCadEmpresaClick
+      ExplicitLeft = -2
+      ExplicitTop = -6
+    end
+    object BtnCadPesssoa: TSpeedButton
+      Left = 0
+      Top = 33
+      Width = 145
+      Height = 33
+      Align = alTop
+      Caption = 'Cadastrar Pessoa'
+      Flat = True
+      OnClick = BtnCadPesssoaClick
+      ExplicitTop = 8
+    end
+    object btnCadFuncionario: TSpeedButton
+      Left = 0
+      Top = 66
+      Width = 145
+      Height = 33
+      Align = alTop
+      Caption = 'Cadastrar Funcion'#225'rio'
+      Flat = True
+      OnClick = btnCadFuncionarioClick
+      ExplicitTop = 8
     end
   end
   object pnPrincipal: TPanel
@@ -103,8 +135,6 @@ object FPrincipal: TFPrincipal
     BevelOuter = bvNone
     Caption = 'pnPrincipal'
     TabOrder = 2
-    ExplicitWidth = 735
-    ExplicitHeight = 412
     object pcPrincipal: TPageControl
       Left = 0
       Top = 0
@@ -113,16 +143,14 @@ object FPrincipal: TFPrincipal
       ActivePage = tsExtrato
       Align = alClient
       TabOrder = 0
-      ExplicitWidth = 735
-      ExplicitHeight = 412
       object tsExtrato: TTabSheet
         Caption = 'tsExtrato'
         object mmoExtratoBatidas: TMemo
           Left = 0
-          Top = 57
+          Top = 312
           Width = 731
-          Height = 324
-          Align = alClient
+          Height = 69
+          Align = alBottom
           Font.Charset = ANSI_CHARSET
           Font.Color = clWindowText
           Font.Height = -11
@@ -132,9 +160,6 @@ object FPrincipal: TFPrincipal
             'mmoExtratoBatidas')
           ParentFont = False
           TabOrder = 0
-          ExplicitTop = 49
-          ExplicitWidth = 727
-          ExplicitHeight = 331
         end
         object pnlExtratoFiltros: TPanel
           Left = 0
@@ -172,6 +197,15 @@ object FPrincipal: TFPrincipal
             Style = csDropDownList
             TabOrder = 0
           end
+        end
+        object ListView1: TListView
+          Left = 0
+          Top = 57
+          Width = 731
+          Height = 255
+          Align = alClient
+          Columns = <>
+          TabOrder = 2
         end
       end
     end

@@ -1,8 +1,11 @@
 inherited FViewProjeto: TFViewProjeto
   Caption = 'Projeto'
+  ClientHeight = 214
   ClientWidth = 453
+  StyleElements = [seFont, seClient, seBorder]
   OnCreate = FormCreate
   ExplicitWidth = 469
+  ExplicitHeight = 253
   TextHeight = 15
   object lblEmoresa: TLabel [0]
     Left = 24
@@ -12,10 +15,10 @@ inherited FViewProjeto: TFViewProjeto
     Caption = 'Empresa'
   end
   inherited pnBotoes: TPanel
+    Top = 173
     Width = 453
-    ExplicitLeft = 0
-    ExplicitTop = 153
-    ExplicitWidth = 624
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 453
   end
   object edtID: TLabeledEdit
     Left = 24

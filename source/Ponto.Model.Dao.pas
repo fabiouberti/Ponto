@@ -35,8 +35,10 @@ type
     procedure ExecutarComandosSQL(const pSQL: string; out pMsg: string);
     function GetRegistro(const pSQL: string): TDictionary<string, string>;
     //function GetExtrato(const pSQL: string): TObjectList<TJornada>;
-    function GetExtrato(const pSQL: string): TStrings;
-
+    function GetExtrato(const pSQL: string): TStrings; overload;
+//    function GetExtrato(const pIDUsuario: Integer; const pIDProjeto: Integer; pData: TDate): TBatida;overload;
+    function GetData(const pSQL: string): TDataSet;
+    function GetLastId(const pTable: string; const pField: string = ''): Integer;
     property Sessao: TModeloSessaoUsuario read GetSessao write FSessao;
   end;
 
@@ -54,6 +56,7 @@ const
 implementation
 
 uses
+  System.StrUtils,
   FireDAC.Stan.Param,
   Ponto.Model.Entidade.Batida;
 
@@ -68,7 +71,7 @@ begin
   FConexao.Connected := False;
   FConexao.Params.Clear;
   FConexao.Params.Database := FCaminhoBanco;
-//  FConexao.ConnectionDefName := FCaminhoBanco;
+//  FConexao.ConnectionDefName := FCaminhoBan co;
   FConexao.DriverName := 'SQLite';
   FConexao.Connected := True;
 end;
@@ -125,6 +128,15 @@ begin
   end;
 end;
 
+function TDAO.GetData(const pSQL: string): TDataSet;
+begin
+  var lResult := CriaQuery;
+  lResult.SQL.Text := pSQL;
+  lResult.Open;
+
+  Result := lResult;
+end;
+
 //function TDAO.GetExtrato(const pSQL: string): TObjectList<TJornada>;
 //begin
 //  var lQuery := CriaQuery;
@@ -169,6 +181,24 @@ begin
     lQuery.Free;
   end;
 end;
+function TDAO.GetLastId(const pTable, pField: string): Integer;
+begin
+  var lQry := CriaQuery;
+  try
+    var lField := IfThen(pField <> '', pField, 'id');
+    lQry.SQL.Text := Format('SELECT %s FROM %s ORDER BY %s DESC', [lField, pTable, lField]);
+    lQry.Open;
+    Result := lQry.FieldByName(lField).AsInteger;
+  finally
+    lQry.Free;
+  end;
+end;
+
+//
+//function TDAO.GetExtrato(const pIDUsuario, pIDProjeto: Integer; pData: TDate): TBatida;
+//begin
+//
+//end;
 
 function TDAO.GetRegistro(const pSQL: string): TDictionary<string, string>;
 var

@@ -3,25 +3,57 @@ unit Ponto.Model.Entidade.Batida;
 interface
 
 uses
+  System.Generics.Collections,
   Ponto.Model.Entidades.Interfaces;
 
 type
-  TBatida = class//(TInterfacedObject, IBatida)
+  TUsuario = class
+  private
+    FNome: string;
+  public
+    property Nome: string read FNome write FNome;
+  end;
+
+  TCliente = class
+  private
+    FNome: string;
+  public
+    property Nome: string read FNome write FNome;
+  end;
+
+  TProjeto = class
+  private
+    FNome: string;
+    FCliente: TCliente;
+  public
+    property Nome: string read FNome write FNome;
+    property Cliente: TCliente read FCliente write FCliente;
+  end;
+
+  TTipoBatida = (Entrada, Saida);
+
+  TBatidaRegistros = class
   private
     FDataHora: TDateTime;
-    FGUID: string;
-    FUsuario: string;
-    FProjeto: string;
-    FCliente: string;
-
-
+    FTipo: TTipoBatida;
+  public
+    property DataHora: TDateTime read FDataHora write FDataHora;
+    property Tipo: TTipoBatida read FTipo write FTipo;
+  end;
+  TListaBatidaRegistros = TObjectList<TBatidaRegistros>;
+  TBatida = class
+  private
+    FDataHora: TDateTime;
+    FUsuario: TUsuario;
+    FProjeto: TProjeto;
+    FRegistros: TListaBatidaRegistros;
   public
     constructor Create;
     destructor Destroy;override;
-//    class function New: IBatida;
-//    property GUID: string read FGUID write SetGUID;
-//    property Usuario: string read FUsuario write SetUsuario;
-//    property DataHora: TDateTime read FDataHora write SetDataHora;
+    property DataHora: TDateTime read FDataHora write FDataHora;
+    property Usuario: TUsuario read FUsuario write FUsuario;
+    property Projeto: TProjeto read FProjeto write FProjeto;
+    property Registros: TListaBatidaRegistros read FRegistros write FRegistros;
   end;
 
 implementation
@@ -37,69 +69,14 @@ constructor TBatida.Create;
 begin
 //  TGUID.Create(lGUID);
 //  FGUID :=  GUIDToString(lGuid);
-  FGUID := TGUID.NewGuid.ToString;
+//  FGUID := TGUID.NewGuid.ToString;
+  FRegistros := TListaBatidaRegistros.Create;
 end;
 
 destructor TBatida.Destroy;
 begin
-
+  FRegistros.Free;
   inherited;
 end;
 
-(*
-function TBatida.GetCliente: string;
-begin
-  Result := FCliente;
-end;
-
-function TBatida.GetDataHora: TDateTime;
-begin
-  Result := FDataHora;
-end;
-
-function TBatida.GetGUID: string;
-begin
-  Result := FGUID;
-end;
-
-function TBatida.GetProjeto: string;
-begin
-  Result := FProjeto;
-end;
-
-function TBatida.GetUsuario: string;
-begin
-  Result := FUsuario;
-end;
-
-class function TBatida.New: IBatida;
-begin
-  Result := Self.Create;
-end;
-
-procedure TBatida.SetCliente(const pValor: string);
-begin
-  FCliente := pValor;
-end;
-
-procedure TBatida.SetDataHora(const Value: TDateTime);
-begin
-  FDataHora := Value;
-end;
-
-procedure TBatida.SetGUID(const Value: string);
-begin
-  FGUID := Value;
-end;
-
-procedure TBatida.SetProjeto(const pValor: string);
-begin
-  FProjeto := pValor;
-end;
-
-procedure TBatida.SetUsuario(const Value: string);
-begin
-  FUsuario := Value;
-end;
-    *)
 end.

@@ -1,10 +1,9 @@
 inherited FViewEmpresa: TFViewEmpresa
   Caption = 'FViewEmpresa'
+  StyleElements = [seFont, seClient, seBorder]
   TextHeight = 15
   inherited pnBotoes: TPanel
-    ExplicitLeft = 0
-    ExplicitTop = 153
-    ExplicitWidth = 624
+    StyleElements = [seFont, seClient, seBorder]
   end
   object edtID: TLabeledEdit
     Left = 24
@@ -15,7 +14,6 @@ inherited FViewEmpresa: TFViewEmpresa
     EditLabel.Height = 15
     EditLabel.Caption = 'ID'
     NumbersOnly = True
-    ReadOnly = True
     TabOrder = 1
     Text = ''
   end
@@ -29,5 +27,15 @@ inherited FViewEmpresa: TFViewEmpresa
     EditLabel.Caption = 'Nome'
     TabOrder = 2
     Text = ''
+  end
+  object chkAtiva: TCheckBox
+    Left = 24
+    Top = 120
+    Width = 97
+    Height = 17
+    Caption = 'Ativa'
+    Checked = True
+    State = cbChecked
+    TabOrder = 3
   end
 end

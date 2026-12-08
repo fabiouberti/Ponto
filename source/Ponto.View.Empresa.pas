@@ -10,6 +10,7 @@ type
   TFViewEmpresa = class(TFViewPadrao)
     edtID: TLabeledEdit;
     edtNome: TLabeledEdit;
+    chkAtiva: TCheckBox;
   strict protected
     function GetCaption: string; override;
     procedure Salvar; override;
@@ -23,6 +24,9 @@ var
 
 implementation
 
+uses
+  Ponto.Modelo.Empresa;
+
 {$R *.dfm}
 
 { TFViewPadrao1 }
@@ -35,13 +39,19 @@ end;
 procedure TFViewEmpresa.Salvar;
 begin
   inherited;
-  var lMsg := string.Empty;
-  var lSQL := 'INSERT INTO EMPRESA (NOME) VALUES (' + QuotedStr(edtNome.Text) + ');';
-  DAO.ExecutarComandosSQL(lSQL, lMsg);
-  if not lMsg.IsEmpty then
-  begin
-    ShowMessage(lMsg);
+  var lEmpresa := TEmpresa.Create;
+  try
+    lEmpresa.Id := StrToIntDef(edtID.Text, -1);
+    lEmpresa.Nome := edtNome.Text;
+    lEmpresa.Ativo := chkAtiva.Checked;
+
+    Repository.EmpresaSave(lEmpresa);
+    ShowMessage('Empresa criada com sucesso');
+    ClearFieldsForms;
+  finally
+    lEmpresa.Free;
   end;
+
 end;
 
 procedure TFViewEmpresa.Validar;
